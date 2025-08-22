@@ -1,0 +1,78 @@
+/* styles/global.css */
+
+body {
+  margin: 0;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background-color: #FFECD1; /* soft peach background */
+  color: #001524; /* navy for general text */
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 2rem;
+}
+
+.header {
+  margin-bottom: 2rem;
+  text-align: center;
+  background-color: #001524; /* dark header */
+  color: #FF7D00; /* highlight title */
+  padding: 1rem 0;
+}
+
+.section-title {
+  font-size: 2rem;
+  color: #78290F; /* deep brown for strong headings */
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: #15616D; /* teal accent */
+}
+
+/* Button Styles */
+.button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.button-primary {
+  background-color: #FF7D00;
+  color: #001524;
+}
+
+.button-secondary {
+  background-color: #15616D;
+  color: #FFECD1;
+}
+
+.button-outline {
+  background-color: transparent;
+  border: 2px solid #78290F;
+  color: #78290F;
+}
+
+/* Utility */
+.bg-dark {
+  background-color: #001524;
+}
+
+.bg-light {
+  background-color: #FFECD1;
+}
+
+.text-orange {
+  color: #FF7D00;
+}
+
+.text-dark {
+  color: #001524;
+}
+
+.text-brown {
+  color: #78290F;
+}

@@ -1,0 +1,53 @@
+version: '3.8'
+services:
+  nginx:
+    build: ./nginx
+    ports:
+      - "3000:80"
+    depends_on:
+      - shell-app
+      - products-mf
+      - users-mf
+      - api-server
+    networks:
+      - micro-frontend-network
+
+  shell-app:
+    build: ./shell-app
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+    networks:
+      - micro-frontend-network
+
+  products-mf:
+    build: ./products-mf
+    ports:
+      - "3002:3002"
+    environment:
+      - NODE_ENV=production
+    networks:
+      - micro-frontend-network
+
+  users-mf:
+    build: ./users-mf
+    ports:
+      - "3003:3003"
+    environment:
+      - NODE_ENV=production
+    networks:
+      - micro-frontend-network
+
+  api-server:
+    build: ./api-server
+    ports:
+      - "5001:5001"
+    environment:
+      - NODE_ENV=production
+    networks:
+      - micro-frontend-network
+
+networks:
+  micro-frontend-network:
+    driver: bridge

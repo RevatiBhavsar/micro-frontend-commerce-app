@@ -1,0 +1,34 @@
+{
+    "name": "micro-frontend-app",
+    "version": "1.0.0",
+    "description": "Micro Frontend Architecture with React and Node.js",
+    "private": true,
+    "workspaces": [
+      "shell-app",
+      "products-mf",
+      "users-mf",
+      "api-server"
+    ],
+    "scripts": {
+      "install:all": "npm install && npm run install:shell && npm run install:products && npm run install:users && npm run install:api",
+      "install:shell": "cd shell-app && npm install",
+      "install:products": "cd products-mf && npm install",
+      "install:users": "cd users-mf && npm install",
+      "install:api": "cd api-server && npm install",
+      "start": "concurrently -k -n API,SHELL,PROD,USERS -c red,blue,green,yellow \"npm run start:api\" \"npm run start:shell\" \"npm run start:products\" \"npm run start:users\"",
+      "start:shell": "cd shell-app && npm start",
+      "start:products": "cd products-mf && npm start",
+      "start:users": "cd users-mf && npm start",
+      "start:api": "cd api-server && npm start",
+      "build": "npm run build:shell && npm run build:products && npm run build:users",
+      "build:shell": "cd shell-app && npm run build",
+      "build:products": "cd products-mf && npm run build",
+      "build:users": "cd users-mf && npm run build",
+      "docker:build": "docker-compose build",
+      "docker:up": "docker-compose up",
+      "docker:down": "docker-compose down"
+    },
+    "devDependencies": {
+      "concurrently": "^7.6.0"
+    }
+  }
